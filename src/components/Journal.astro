@@ -15,7 +15,7 @@ const countLabel = (count: number) => `${String(count).padStart(2, '0')} ${count
   <FormatTabs active={active} concept={concept} entries={entries} />
   <div class="catalogue-panel">
     {concept && <div class="concept-filter"><span>{conceptName}</span><a href={archiveHref(active)}>Clear ×</a></div>}
-    <section class="catalogue-sheet record-sheet" aria-label="Entries">
+    <section class="catalogue-sheet" aria-label="Entries">
       <div class="catalogue-summary">{firstYear && <h2 class="year-caption"><time datetime={firstYear}>{firstYear}</time></h2>}<span class="catalogue-status">{countLabel(yearCount(firstYear))}</span></div>
       <ol class="records">{records.map((entry, index) => {
         const year = entry.data.date.slice(0, 4);

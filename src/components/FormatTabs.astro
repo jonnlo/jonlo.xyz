@@ -3,7 +3,7 @@ import { formats, archiveHref, type Filter, type Entry } from '../lib/entries';
 interface Props { active: Filter; concept?: string; entries: Entry[]; }
 const { active, concept = '', entries } = Astro.props;
 ---
-<nav class="archive-tabs journal-tabs" aria-label="Entry formats">
+<nav class="journal-tabs" aria-label="Entry formats">
   {formats.map(([form, label]) => (
     <a
       class={`tab-${form}`}
