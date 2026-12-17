@@ -17,7 +17,7 @@ Now updates are separate JSON records in `src/content/now/`.
 | `timestamp` | Optional ISO timestamp with the recorded timezone offset |
 | `form` | `essay`, `note`, or `crumb` |
 | `concepts` | Stable tag IDs assigned to the entry. The stored key is retained for compatibility; display names come from the Tags registry. |
-| `summary` | Optional journal excerpt; migrated essays use their first paragraph |
+| `summary` | Optional journal excerpt. The homepage renders Markdown formatting such as `*italics*`. Migrated essays use their first paragraph. |
 | `status` | `draft` or `published`; new entries default to draft |
 | `sample` | Marks illustrative prototype content; new entries default to false |
 | Body | Markdoc content after frontmatter; editable as rich text |

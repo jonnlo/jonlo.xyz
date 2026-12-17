@@ -569,7 +569,8 @@ h3 {
   letter-spacing: normal
 }
 
-.prose blockquote {
+.prose blockquote,
+.record-preview blockquote {
   margin: 1.8em 0;
   padding-left: 25px;
   border-left: 1px solid var(--accent);
@@ -578,6 +579,7 @@ h3 {
 }
 
 .prose a,
+.record-preview a,
 .about-rich-text a,
 .now-rich-text a {
   color: inherit;
@@ -590,6 +592,8 @@ h3 {
 
 .prose a:hover,
 .prose a:focus-visible,
+.record-preview a:hover,
+.record-preview a:focus-visible,
 .about-rich-text a:hover,
 .about-rich-text a:focus-visible,
 .now-rich-text a:hover,
@@ -1339,7 +1343,7 @@ footer {
 .page h2,
 .page h3,
 .page .entry-title,
-.page .record-body h2,
+.page .record-body > h2,
 .page .related-record>span {
   letter-spacing: -.01em
 }
@@ -2046,12 +2050,12 @@ footer {
   font-variant-numeric: proportional-nums
 }
 
-.record-body h2 {
+.record-body > h2 {
   font: 500 clamp(1.2rem, 2.016vw, 1.44rem)/1.15 var(--title-font);
   letter-spacing: normal
 }
 
-.record-body h2 a,
+.record-body > h2 a,
 .related-record>span {
   display: inline;
   text-decoration-line: underline;
@@ -2062,16 +2066,16 @@ footer {
   transition: text-decoration-color .15s ease
 }
 
-.record-essay .record-body h2 a:hover,
-.record-essay .record-body h2 a:focus-visible,
+.record-essay .record-body > h2 a:hover,
+.record-essay .record-body > h2 a:focus-visible,
 .related-essay:hover>span,
 .related-essay:focus-visible>span {
   color: var(--hover-essay);
   text-decoration-color: var(--hover-essay)
 }
 
-.record-note .record-body h2 a:hover,
-.record-note .record-body h2 a:focus-visible,
+.record-note .record-body > h2 a:hover,
+.record-note .record-body > h2 a:focus-visible,
 .related-note:hover>span,
 .related-note:focus-visible>span {
   color: var(--hover-note);
@@ -2079,8 +2083,8 @@ footer {
 }
 
 
-.record-crumb .record-body h2 a:hover,
-.record-crumb .record-body h2 a:focus-visible,
+.record-crumb .record-body > h2 a:hover,
+.record-crumb .record-body > h2 a:focus-visible,
 .related-crumb:hover>span,
 .related-crumb:focus-visible>span {
   color: var(--hover-crumb);
@@ -2118,8 +2122,44 @@ footer {
   font: 400 1.25rem/1.5 var(--body-font)
 }
 
-.record-preview p+p {
-  margin-top: .85em
+.record-preview :is(h4, h5, h6) {
+  margin-block: 0
+}
+
+.record-preview :is(ul, ol) {
+  margin-block: 0;
+  padding-inline-start: 1.3em
+}
+
+.record-preview > article > ul {
+  list-style-type: disc
+}
+
+.record-preview li > ul {
+  list-style-type: circle
+}
+
+.record-preview p+p,
+.record-preview > article > * + * {
+  margin-block-start: .85em
+}
+
+.record-preview li > :is(ul, ol) {
+  margin-block-start: .25em
+}
+
+.record-preview li + li {
+  margin-block-start: .25em
+}
+
+.record-preview hr {
+  border: 0;
+  border-block-start: 1px solid var(--rule)
+}
+
+.record-preview img {
+  max-width: 100%;
+  height: auto
 }
 
 .record-essay > time .record-date-link,
@@ -2150,31 +2190,31 @@ footer {
   color: var(--ink)
 }
 
-.catalogue-all .record-essay .record-body h2 a:not(:hover):not(:focus-visible),
+.catalogue-all .record-essay .record-body > h2 a:not(:hover):not(:focus-visible),
 .catalogue-all .record-essay .record-read:not(:hover):not(:focus-visible) {
   color: color-mix(in oklab, var(--ink) 82%, var(--hover-essay))
 }
 
-.catalogue-all .record-note .record-body h2 a:not(:hover):not(:focus-visible),
+.catalogue-all .record-note .record-body > h2 a:not(:hover):not(:focus-visible),
 .catalogue-all .record-note .record-read:not(:hover):not(:focus-visible) {
   color: color-mix(in oklab, var(--ink) 82%, var(--hover-note))
 }
 
-.catalogue-all .record-crumb .record-body h2 a:not(:hover):not(:focus-visible),
+.catalogue-all .record-crumb .record-body > h2 a:not(:hover):not(:focus-visible),
 .catalogue-all .record-crumb .record-read:not(:hover):not(:focus-visible) {
   color: color-mix(in oklab, var(--ink) 82%, var(--hover-crumb))
 }
 
 
-.catalogue-filtered .record-essay .record-body h2 a:not(:hover):not(:focus-visible) {
+.catalogue-filtered .record-essay .record-body > h2 a:not(:hover):not(:focus-visible) {
   color: var(--archive-ink)
 }
 
-.catalogue-filtered .record-note .record-body h2 a:not(:hover):not(:focus-visible) {
+.catalogue-filtered .record-note .record-body > h2 a:not(:hover):not(:focus-visible) {
   color: var(--archive-ink)
 }
 
-.catalogue-filtered .record-crumb .record-body h2 a:not(:hover):not(:focus-visible) {
+.catalogue-filtered .record-crumb .record-body > h2 a:not(:hover):not(:focus-visible) {
   color: var(--archive-ink)
 }
 
@@ -2192,7 +2232,7 @@ footer {
 }
 
 
-.catalogue-all .record .record-body h2 a:not(:hover):not(:focus-visible),
+.catalogue-all .record .record-body > h2 a:not(:hover):not(:focus-visible),
 .catalogue-all .record .record-preview,
 .catalogue-all .record .record-read:not(:hover):not(:focus-visible) {
   color: color-mix(in oklab, var(--ink) 82%, var(--paper-all))
@@ -2212,7 +2252,7 @@ footer {
     padding: 16px 0 16px
   }
 
-  .record-body h2 {
+  .record-body > h2 {
     font-size: 1.32rem
   }
 
@@ -2659,13 +2699,19 @@ time,
   position: relative
 }
 
-.article-content-sheet .prose .margin-note {
+.article-content-sheet .prose .margin-note,
+.record-preview .margin-note {
   margin: 24px 0;
   font: 400 13px/1.8 var(--ui-font)
 }
 
 .article-content-sheet .prose .margin-note p {
   margin-bottom: 0
+}
+
+.record-preview .margin-note {
+  padding: 4px 0 4px 16px;
+  border-inline-start: 1px solid var(--rule)
 }
 
 @media(min-width:1460px) {
@@ -2755,107 +2801,89 @@ time,
 }
 
 
-/* Reading typography refinements. */
-.article-content-sheet .prose h1,
-.article-content-sheet .prose h2,
-.article-content-sheet .prose h3,
-.article-content-sheet .prose h4,
-.article-content-sheet .prose h5,
-.article-content-sheet .prose h6 {
+/* Shared Markdoc typography for full entries and archive previews. */
+:is(.article-content-sheet .prose, .record-preview) :is(h1, h2, h3, h4, h5, h6) {
   font-family: var(--title-font);
   font-weight: var(--title-weight);
   line-height: 1.25
 }
 
-.article-content-sheet .prose h1 { font-size: 1.875rem }
-.article-content-sheet .prose h2 { font-size: 1.375rem }
-.article-content-sheet .prose h3 { font-size: 1.25rem }
-.article-content-sheet .prose h4 { font-size: 1.125rem }
-.article-content-sheet .prose h5 { font-size: 1.0625rem }
-.article-content-sheet .prose h6 { font-size: 1rem }
+:is(.article-content-sheet .prose, .record-preview) h1 { font-size: 1.875rem }
+:is(.article-content-sheet .prose, .record-preview) h2 { font-size: 1.375rem }
+:is(.article-content-sheet .prose, .record-preview) h3 { font-size: 1.25rem }
+:is(.article-content-sheet .prose, .record-preview) h4 { font-size: 1.125rem }
+:is(.article-content-sheet .prose, .record-preview) h5 { font-size: 1.0625rem }
+:is(.article-content-sheet .prose, .record-preview) h6 { font-size: 1rem }
 
-.article-content-sheet .prose :not(pre) > code {
+:is(.article-content-sheet .prose, .record-preview) :not(pre) > code {
   font-size: .72em
 }
 
-.article-content-sheet .prose blockquote {
-  border-left-color: color-mix(in oklab, var(--muted) 65%, var(--paper-document));
+:is(.article-content-sheet .prose, .record-preview) blockquote {
+  border-left-color: color-mix(in oklab, var(--muted) 65%, var(--sheet-paper));
   color: var(--muted)
 }
 
-.article-content-sheet .prose .small-text {
+:is(.article-content-sheet .prose, .record-preview) .small-text {
   color: var(--muted);
   font-size: .82em
 }
 
 @media(max-width:650px) {
-  .article-content-sheet .prose h1 { font-size: 1.6rem }
-  .article-content-sheet .prose h2 { font-size: 1.3rem }
-  .article-content-sheet .prose h3 { font-size: 1.2rem }
-  .article-content-sheet .prose h4 { font-size: 1.1rem }
-  .article-content-sheet .prose h5 { font-size: 1.05rem }
-  .article-content-sheet .prose h6 { font-size: 1rem }
+  :is(.article-content-sheet .prose, .record-preview) h1 { font-size: 1.6rem }
+  :is(.article-content-sheet .prose, .record-preview) h2 { font-size: 1.3rem }
+  :is(.article-content-sheet .prose, .record-preview) h3 { font-size: 1.2rem }
+  :is(.article-content-sheet .prose, .record-preview) h4 { font-size: 1.1rem }
+  :is(.article-content-sheet .prose, .record-preview) h5 { font-size: 1.05rem }
+  :is(.article-content-sheet .prose, .record-preview) h6 { font-size: 1rem }
 }
 
-.article-content-sheet .prose strong,
-.article-content-sheet .prose b {
+:is(.article-content-sheet .prose, .record-preview) :is(strong, b) {
   font-weight: 600
 }
 
-.article-content-sheet .prose pre {
+:is(.article-content-sheet .prose, .record-preview) pre {
   font-size: .72em;
   line-height: 1.5;
-  overflow-x: auto
+  overflow-x: auto;
+  padding: 1rem 1.125rem;
+  border: 1px solid color-mix(in oklab, var(--muted) 22%, var(--sheet-paper));
+  background: color-mix(in oklab, var(--muted) 8%, var(--sheet-paper))
 }
 
-.article-content-sheet .prose pre code {
+:is(.article-content-sheet .prose, .record-preview) pre code {
   font-size: inherit
 }
 
-.article-content-sheet .prose pre {
-  padding: 1rem 1.125rem;
-  border: 1px solid color-mix(in oklab, var(--muted) 22%, var(--paper-document));
-  background: color-mix(in oklab, var(--muted) 8%, var(--paper-document))
-}
-
-.article-content-sheet .prose table {
-  width: 100%;
-  margin: 1.5em 0;
-  border-collapse: collapse;
-  font-size: .9em
-}
-
-.article-content-sheet .prose th,
-.article-content-sheet .prose td {
-  padding: .45em .6em;
-  border: 1px solid color-mix(in oklab, var(--muted) 35%, var(--paper-document));
-  text-align: left;
-  vertical-align: top
-}
-
-.article-content-sheet .prose th {
-  background: color-mix(in oklab, var(--muted) 8%, var(--paper-document));
-  font-weight: 600
-}
-
-.article-content-sheet .prose table {
+:is(.article-content-sheet .prose, .record-preview) table {
   display: block;
   width: 100%;
   max-width: 100%;
+  margin: 1.5em 0;
+  border-collapse: collapse;
+  font-size: .9em;
   overflow-x: auto;
   overscroll-behavior-inline: contain
 }
 
-.article-content-sheet .prose th,
-.article-content-sheet .prose td {
-  min-width: 8rem
+:is(.article-content-sheet .prose, .record-preview) :is(th, td) {
+  min-width: 8rem;
+  padding: .45em .6em;
+  border: 1px solid color-mix(in oklab, var(--muted) 35%, var(--sheet-paper));
+  text-align: left;
+  vertical-align: top
 }
 
-.article-content-sheet .prose ul li::marker {
+:is(.article-content-sheet .prose, .record-preview) th {
+  background: color-mix(in oklab, var(--muted) 8%, var(--sheet-paper));
+  font-weight: 600
+}
+
+:is(.article-content-sheet .prose, .record-preview) ul li::marker {
   font-size: .7em
 }
-.article-content-sheet .prose s,
-.article-content-sheet .prose del {
+
+:is(.article-content-sheet .prose, .record-preview) :is(s, del) {
   text-decoration-thickness: .06em
 }
 @media(max-width:650px) {

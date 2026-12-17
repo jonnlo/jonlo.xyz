@@ -37,7 +37,7 @@ export default config({
           defaultValue: 'note',
         }),
         concepts: tagsField(),
-        summary: fields.text({ label: 'Summary', multiline: true, description: 'Essay excerpt shown in the journal.' }),
+        summary: fields.text({ label: 'Summary', multiline: true, description: 'Essay excerpt shown in the journal. Use Markdown for formatting such as *italics*.' }),
         status: fields.select({
           label: 'Status',
           options: [
